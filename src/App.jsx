@@ -1,0 +1,83 @@
+import React, { useState } from "react";
+import CardSidebar from "./components/CardSidebar";
+import { Clock, Pizza, Search } from "lucide-react";
+import menuData from "./data/menu.json";
+import Menu from "./components/Menu";
+
+const App = () => {
+  const [selectCategory, setSelectCategory] = useState("All");
+  const [searchTerm, setSearchTerm] = useState("");
+  const categories = ["All", ...new Set(menuData.map((item) => item.category))];
+  const filteredMenu = menuData.filter((item) => {
+    const matchCategory =
+      selectCategory === "All" || item.category === selectCategory;
+    const matchSearch = item.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    return matchCategory && matchSearch;
+  });
+  return (
+    <div className="flex h-screen bg-slate-50 overflow-hidden">
+      {/* main content */}
+      <main className="flex-1 flex flex-col">
+        <header className="bg-white border-b border-slate-200 p-6 flex items-center justify-between">
+          {/* brand name */}
+          <div className="flex items-center">
+            <div>
+              <h1 className="text-2xl font-black tracking-tight flex justc items-center gap-2 text-orange-500 mb-2">
+                <Pizza size={32} /> Food POS
+              </h1>
+              <p className="text-slate-400 text-sm font-medium">
+                Table #04 - Cashier: Admin
+              </p>
+            </div>
+            {/* History + Search */}
+            <div className="flex items-center space-x-4">
+              <button className="flex items-center gap-2 px-4 py-2 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transaction-colors font-bold text-sm cursor-pointer">
+                <Clock className="w-4.5 h-4.5" /> History
+              </button>
+              <div className="relative">
+                <Search className="absolute top-2.5 left-2 w-4 h-4" />
+                <input
+                  type="text"
+                  value={searchTerm}
+                  placeholder="Search Food..."
+                  className="pl-10 pr-4 py-2 bg-slate-100 broder-none rounded-xl text-sm focus:ring-slate-900 w-64 transition-all"
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+        </header>
+        {/* Categories */}
+        <div className="p-6 overflow-x-auto bg-white border-b border-slate-100 no-scrollbar">
+          <div className="flex space-x-2">
+            {categories.map((cat, index) => (
+              <button
+                className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${selectCategory === cat ? "bg-slate-900 text-white shadow-lg shadow-slate-200 scale-105" : "bg-slate-50 text-slate-500 hover:bg-slate-100"} cursor-pointer`}
+                key={index}
+                onClick={() => setSelectCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+        {/* Menus */}
+        <div className="flex-1 overflow-y-auto p-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredMenu.map((item, index) => (
+              <Menu key={index} item={item} />
+            ))}
+          </div>
+        </div>
+      </main>
+      {/* card sidebar */}
+      <aside className="w-100 shrink-0">
+        <CardSidebar />
+      </aside>
+    </div>
+  );
+};
+
+export default App;
