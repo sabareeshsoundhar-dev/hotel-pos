@@ -1,177 +1,20 @@
 [
-  {
-    "id": 1,
-    "name": "Margherita Pizza",
-    "price": 8.99,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/pizza1/400/300"
-  },
-  {
-    "id": 2,
-    "name": "Pepperoni Pizza",
-    "price": 10.49,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/pizza2/400/300"
-  },
-  {
-    "id": 3,
-    "name": "Chicken Burger",
-    "price": 7.99,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/burger1/400/300"
-  },
-  {
-    "id": 4,
-    "name": "Veggie Burger",
-    "price": 6.99,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/burger2/400/300"
-  },
-  {
-    "id": 5,
-    "name": "French Fries",
-    "price": 3.49,
-    "category": "Starter",
-    "image": "https://picsum.photos/seed/fries1/400/300"
-  },
-  {
-    "id": 6,
-    "name": "Garlic Bread",
-    "price": 4.25,
-    "category": "Starter",
-    "image": "https://picsum.photos/seed/garlicbread/400/300"
-  },
-  {
-    "id": 7,
-    "name": "Caesar Salad",
-    "price": 5.99,
-    "category": "Starter",
-    "image": "https://picsum.photos/seed/salad1/400/300"
-  },
-  {
-    "id": 8,
-    "name": "Grilled Chicken",
-    "price": 11.99,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/chicken1/400/300"
-  },
-  {
-    "id": 9,
-    "name": "Beef Steak",
-    "price": 15.99,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/steak1/400/300"
-  },
-  {
-    "id": 10,
-    "name": "Pasta Alfredo",
-    "price": 9.49,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/pasta1/400/300"
-  },
-  {
-    "id": 11,
-    "name": "Spaghetti Bolognese",
-    "price": 9.99,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/pasta2/400/300"
-  },
-  {
-    "id": 12,
-    "name": "Paneer Butter Masala",
-    "price": 10.99,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/paneer1/400/300"
-  },
-  {
-    "id": 13,
-    "name": "Butter Naan",
-    "price": 2.49,
-    "category": "Starter",
-    "image": "https://picsum.photos/seed/naan1/400/300"
-  },
-  {
-    "id": 14,
-    "name": "Chicken Biryani",
-    "price": 12.49,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/biryani1/400/300"
-  },
-  {
-    "id": 15,
-    "name": "Vegetable Fried Rice",
-    "price": 7.49,
-    "category": "Main Course",
-    "image": "https://picsum.photos/seed/friedrice1/400/300"
-  },
-  {
-    "id": 16,
-    "name": "Spring Rolls",
-    "price": 4.99,
-    "category": "Starter",
-    "image": "https://picsum.photos/seed/springrolls/400/300"
-  },
-  {
-    "id": 17,
-    "name": "Tomato Soup",
-    "price": 3.99,
-    "category": "Starter",
-    "image": "https://picsum.photos/seed/soup1/400/300"
-  },
-  {
-    "id": 18,
-    "name": "Chocolate Cake",
-    "price": 5.49,
-    "category": "Dessert",
-    "image": "https://picsum.photos/seed/cake1/400/300"
-  },
-  {
-    "id": 19,
-    "name": "Vanilla Ice Cream",
-    "price": 3.25,
-    "category": "Dessert",
-    "image": "https://picsum.photos/seed/icecream1/400/300"
-  },
-  {
-    "id": 20,
-    "name": "Fruit Salad",
-    "price": 4.49,
-    "category": "Dessert",
-    "image": "https://picsum.photos/seed/fruitsalad/400/300"
-  },
-  {
-    "id": 21,
-    "name": "Coca Cola",
-    "price": 1.99,
-    "category": "Beverage",
-    "image": "https://picsum.photos/seed/coke1/400/300"
-  },
-  {
-    "id": 22,
-    "name": "Orange Juice",
-    "price": 2.99,
-    "category": "Beverage",
-    "image": "https://picsum.photos/seed/orangejuice/400/300"
-  },
-  {
-    "id": 23,
-    "name": "Cold Coffee",
-    "price": 3.49,
-    "category": "Beverage",
-    "image": "https://picsum.photos/seed/coffee1/400/300"
-  },
-  {
-    "id": 24,
-    "name": "Green Tea",
-    "price": 2.25,
-    "category": "Beverage",
-    "image": "https://picsum.photos/seed/tea1/400/300"
-  },
-  {
-    "id": 25,
-    "name": "Mineral Water",
-    "price": 1.25,
-    "category": "Beverage",
-    "image": "https://picsum.photos/seed/water1/400/300"
-  }
+  { "id": 1, "name": "Masala Dosa", "price": "₹110.00", "category": "Main Course", "image": "https://vanitascorner.com/wp-content/uploads/2018/01/Mysore-Masala-Dosa-1024x1024.jpg" },
+  { "id": 2, "name": "Ghee Roast Dosa", "price": "₹85.00", "category": "Main Course", "image": "https://i.pinimg.com/736x/8a/45/76/8a4576264d8e727c63fdc9e2a6b4ee4a.jpg" },
+  { "id": 3, "name": "Idli Sambar (3 pcs)", "price": "₹65.00", "category": "Main Course", "image": "https://tse1.mm.bing.net/th/id/OIP.5RT8-vGQKaTbTeDoiuWTIwHaFt?pid=Api&P=0&h=180" },
+  { "id": 4, "name": "Medu Vada (3 pcs)", "price": "₹55.00", "category": "Starter", "image": "https://tse4.mm.bing.net/th/id/OIP.U-byr6AmPCFWq9q6Ay10VwHaE7?pid=Api&P=0&h=180" },
+  { "id": 5, "name": "Chicken 65", "price": "₹160.00", "category": "Starter", "image": "https://tse3.mm.bing.net/th/id/OIP.SSasJQvdFRGpcZ9yDL7dOQAAAA?pid=Api&P=0&h=180" },
+  { "id": 6, "name": "Paniyaram (6 pcs)", "price": "₹60.00", "category": "Starter", "image": "https://www.todaystraveller.net/wp-content/uploads/2021/01/kuzhi-paniyaram-1024x1024.jpg" },
+  { "id": 7, "name": "Hyderabadi Chicken Biryani", "price": "₹220.00", "category": "Main Course", "image": "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg" },
+  { "id": 8, "name": "Appam with Veg Stew", "price": "₹145.00", "category": "Main Course", "image": "https://i.pinimg.com/736x/95/c8/8b/95c88b6d5b10e5cb79768e0f8d9ad69d.jpg" },
+  { "id": 9, "name": "Malabar Parotta (2 pcs) with Curry", "price": "₹65.00", "category": "Main Course", "image": "https://c.ndtvimg.com/2021-05/tj7sdqj8_parotta_625x300_14_May_21.jpg?im=FaceCrop" },
+  { "id": 10, "name": "Onion Uttapam", "price": "₹75.00", "category": "Main Course", "image": "https://thumbs.dreamstime.com/b/famous-south-indian-food-uttapam-ooththappam-dosa-like-dish-made-batter-served-coconut-chutney-sambar-223997534.jpg" },
+  { "id": 16, "name": "Andhra Chilli Chicken", "price": "₹28.00", "category": "Starter", "image": "https://theyummydelights.com/wp-content/uploads/2022/07/chilli-chicken-dry.jpg" },
+  { "id": 19, "name": "Mysore Pak (100g)", "price": "₹48.00", "category": "Dessert", "image": "https://www.clubmahindra.com/blog/images/Mysore-Pak-resize.jpg" },
+  { "id": 20, "name": "Laddu (100g)", "price": "₹25.00", "category": "Dessert", "image": "https://cdn.tasteatlas.com/Images/Dishes/6610f979d023438f94688e9e9ae951bb.jpg" },
+  { "id": 21, "name": "Kesari (100g)", "price": "₹28.00", "category": "Dessert", "image": "https://www.tastingtable.com/img/gallery/kesari-is-the-indian-dessert-that-shines-bright-from-saffron-upgrade/l-intro-1701376057.jpg" },
+  { "id": 22, "name": "Filter Coffee", "price": "₹22.50", "category": "Drink", "image": "https://static.vecteezy.com/system/resources/previews/016/584/721/large_2x/south-indian-filter-coffee-served-in-a-traditional-brass-or-stainless-steel-cup-free-photo.jpg" },
+  { "id": 23, "name": "Masala Tea", "price": "₹23.50", "category": "Drink", "image": "https://www.chaidistrict.com/wp-content/uploads/2024/08/Fourseason-MASALA-TEA.jpg" },
+  { "id": 24, "name": "Buttermilk (Neer Moru)", "price": "₹35.50", "category": "Drink", "image": "https://www.sharmispassions.com/wp-content/uploads/2012/04/NeerMor1.jpg" },
+  { "id": 25, "name": "Nannari Sarbath", "price": "₹25.50", "category": "Drink", "image": "https://2.bp.blogspot.com/-Die-BlEy1BQ/VxIjoOedHxI/AAAAAAAEptw/sS5BjxDqtsoUYgVgU6PQvJApk_bTtrQFwCLcB/s1600/1.JPG" }
 ]

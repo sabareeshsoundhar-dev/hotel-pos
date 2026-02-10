@@ -7,6 +7,32 @@ import Menu from "./components/Menu";
 const App = () => {
   const [selectCategory, setSelectCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
+
+  // load previous cart item from localstorage
+  const [cart, setCart] = useState(() => {
+    const savedCart = localStorage.getItem("hotel-pos-cart");
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
+
+  // update cart item
+  const updateCart = (item, quantity) => {
+    setCart((prev) => {
+      const existing = prev.find((i) => i.id === item.id);
+      if (existing) {
+        const newQty = existing.quantity + quantity;
+        if (newQty < 0) return prev.filter((i) => i.id !== item.id);
+        return prev.map((i) =>
+          i.id === item.id ? { ...i, quantity: newQty } : i,
+        );
+      }
+      if (quantity > 0) {
+        return [...prev, { ...item, quantity: 1 }];
+      }
+    });
+  };
+  const clearCart = () => {
+    if (window.confirm("Clear all items from cart?")) setCart([]);
+  };
   const categories = ["All", ...new Set(menuData.map((item) => item.category))];
   const filteredMenu = menuData.filter((item) => {
     const matchCategory =
@@ -22,7 +48,7 @@ const App = () => {
       <main className="flex-1 flex flex-col">
         <header className="bg-white border-b border-slate-200 p-6 flex items-center justify-between">
           {/* brand name */}
-          <div className="flex items-center">
+          <div className="flex items-center justify-between w-full">
             <div>
               <h1 className="text-2xl font-black tracking-tight flex justc items-center gap-2 text-orange-500 mb-2">
                 <Pizza size={32} /> Food POS
@@ -32,7 +58,7 @@ const App = () => {
               </p>
             </div>
             {/* History + Search */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center justify-between space-x-4">
               <button className="flex items-center gap-2 px-4 py-2 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transaction-colors font-bold text-sm cursor-pointer">
                 <Clock className="w-4.5 h-4.5" /> History
               </button>
@@ -67,14 +93,14 @@ const App = () => {
         <div className="flex-1 overflow-y-auto p-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredMenu.map((item, index) => (
-              <Menu key={index} item={item} />
+              <Menu key={index} item={item} onUpdate={updateCart} />
             ))}
           </div>
         </div>
       </main>
       {/* card sidebar */}
-      <aside className="w-100 shrink-0">
-        <CardSidebar />
+      <aside className="w-100">
+        <CardSidebar cart={cart} clearCart={clearCart} onUpdate={updateCart} />
       </aside>
     </div>
   );

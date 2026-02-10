@@ -1,9 +1,86 @@
-import React from 'react'
+import { Minus, Plus, ShoppingBasket, Trash2 } from "lucide-react";
+import React from "react";
 
-const CardSidebar = () => {
+const CardSidebar = ({ cart, clearCart, onUpdate }) => {
+  const subTotal = cart.reduce(
+    (sum, item) => sum + parseFloat(item.price.slice(1)) * item.quantity,
+    0,
+  );
+  const tax = subTotal * 0.05;
+  const total = subTotal + tax;
   return (
-    <div>CardSidebar</div>
-  )
-}
+    <div className=" h-full flex-col flex-wrap border-l border-slate-200 shadow-xl">
+      <div className="p-6 border-b border-slate-100 flex justify-between items-center">
+        <h2 className="text-xl font-bold text-slate-800">New Order</h2>
+        <button
+          className="flex gap-1 text-xs text-rose-500 font-medium hover:bg-rose-50 px-3 py-1 rounded-full transaction-colors cursor-pointer"
+          onClick={clearCart}
+        >
+          <Trash2 size={13} /> Clear All
+        </button>
+      </div>
+      <div className="flex-1 overflow-y-auto p-6 h-4/6">
+        {cart.length === 0 ? (
+          <div className="h-full flex flex-col items-center justify-center text-slate-300 space-y-4">
+            <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center">
+              <ShoppingBasket />
+            </div>
+            <p className="font-medium">Your Cart is Empty...!</p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {cart.map((item, index) => (
+              <div
+                key={index}
+                className="flex items-center justify-between group"
+              >
+                <div className="flex-1">
+                  <h4 className="font-medium text-slate-700 text-sm">
+                    {item.name}
+                  </h4>
+                  <p className="text-xs text-slate-400">
+                    {item.price}x{item.quantity}
+                  </p>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <button
+                    className="cursor-pointer w-7 h-7 rounded-lg bg-slate-200 flex items-center justify-center hover:bg-red-200 text-slate-600"
+                    onClick={() => onUpdate(item, -1)}
+                  >
+                    <Minus size={12} />
+                  </button>
+                  <span className="w-6 text-center text-sm font-bold">
+                    {item.quantity}
+                  </span>
+                  <button
+                    className="cursor-pointer w-7 h-7 rounded-lg bg-slate-200 flex items-center justify-center hover:bg-green-200 text-slate-600"
+                    onClick={() => onUpdate(item, 1)}
+                  >
+                    <Plus size={12} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="p-6 bg-slate-50 border-t border-slate-100 space-y-1">
+        <div className="flex justify-between text-sm text-slate-500">
+          <span>Sub Total</span>
+          <span className="font-medium">{subTotal.toFixed(2)}</span>
+        </div>
+        <div className="flex justify-between text-sm text-slate-500">
+          <span>GST(5%)</span>
+          <span className="font-medium">{tax.toFixed(2)}</span>
+        </div>
+        <hr className="mx-5 text-slate-400 my-2" />
+        <div className="flex justify-between text-sm text-slate-500 font-semibold">
+          <span>Total</span>
+          <span>{total.toFixed(2)}</span>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-export default CardSidebar
+export default CardSidebar;

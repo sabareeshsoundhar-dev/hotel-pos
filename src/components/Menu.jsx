@@ -1,8 +1,11 @@
 import React from "react";
 
-const Menu = ({ item }) => {
+const Menu = ({ item, onUpdate }) => {
   return (
-    <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transaction-all cursor-pointer group active:scale-95">
+    <div
+      className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transaction-all cursor-pointer group active:scale-95"
+      onClick={() => onUpdate(item, 1)}
+    >
       <div className="overflow-hidden rounded-xl mb-3 h-56 relative">
         <img
           src={item.image}
