@@ -1,7 +1,7 @@
-import { Minus, Plus, ShoppingBasket, Trash2 } from "lucide-react";
+import { Minus, Plus, Printer, ShoppingBasket, Trash2 } from "lucide-react";
 import React from "react";
 
-const CardSidebar = ({ cart, clearCart, onUpdate }) => {
+const CardSidebar = ({ cart, onClear, onUpdate, onPrintReceipt }) => {
   const subTotal = cart.reduce(
     (sum, item) => sum + parseFloat(item.price.slice(1)) * item.quantity,
     0,
@@ -14,7 +14,7 @@ const CardSidebar = ({ cart, clearCart, onUpdate }) => {
         <h2 className="text-xl font-bold text-slate-800">New Order</h2>
         <button
           className="flex gap-1 text-xs text-rose-500 font-medium hover:bg-rose-50 px-3 py-1 rounded-full transaction-colors cursor-pointer"
-          onClick={clearCart}
+          onClick={onClear}
         >
           <Trash2 size={13} /> Clear All
         </button>
@@ -64,7 +64,7 @@ const CardSidebar = ({ cart, clearCart, onUpdate }) => {
           </div>
         )}
       </div>
-      <div className="p-6 bg-slate-50 border-t border-slate-100 space-y-1">
+      <div className="p-6 bg-slate-100 border-t border-slate-100 space-y-3">
         <div className="flex justify-between text-sm text-slate-500">
           <span>Sub Total</span>
           <span className="font-medium">{subTotal.toFixed(2)}</span>
@@ -73,11 +73,18 @@ const CardSidebar = ({ cart, clearCart, onUpdate }) => {
           <span>GST(5%)</span>
           <span className="font-medium">{tax.toFixed(2)}</span>
         </div>
-        <hr className="mx-5 text-slate-400 my-2" />
-        <div className="flex justify-between text-sm text-slate-500 font-semibold">
+        <div className="flex justify-between text-sm text-slate-900 font-semibold border-t border-slate-200">
           <span>Total</span>
           <span>{total.toFixed(2)}</span>
         </div>
+        <button
+        onClick={onPrintReceipt}
+          disabled={cart.length == 0}
+          className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-bold py-2 rounded-md transition-all shadow-sm shadow-emerald-100 mt-4 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <Printer />
+          Print Receipt
+        </button>
       </div>
     </div>
   );

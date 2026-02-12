@@ -1,17 +1,27 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import CardSidebar from "./components/CardSidebar";
 import { Clock, Pizza, Search } from "lucide-react";
 import menuData from "./data/menu.json";
 import Menu from "./components/Menu";
+import OrderHistory from "./components/OrderHistory";
+import Receipt from "./components/Receipt";
 
 const App = () => {
   const [selectCategory, setSelectCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
+  const [showHistory, setShowHistory] = useState(false);
+  const [printOrder, setPrintOrder] = useState([]);
 
   // load previous cart item from localstorage
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem("hotel-pos-cart");
     return savedCart ? JSON.parse(savedCart) : [];
+  });
+
+  // load previous orders item from localstorage
+  const [orders, setOrders] = useState(() => {
+    const savedOrders = localStorage.getItem("hotel-pos-orders");
+    return savedOrders ? JSON.parse(savedOrders) : [];
   });
 
   // update cart item
@@ -30,7 +40,7 @@ const App = () => {
       }
     });
   };
-  const clearCart = () => {
+  const onClear = () => {
     if (window.confirm("Clear all items from cart?")) setCart([]);
   };
   const categories = ["All", ...new Set(menuData.map((item) => item.category))];
@@ -42,6 +52,38 @@ const App = () => {
       .includes(searchTerm.toLowerCase());
     return matchCategory && matchSearch;
   });
+
+  useEffect(() => {
+    localStorage.setItem("hotel-pos-cart", JSON.stringify(cart));
+  }, [cart]);
+  useEffect(() => {
+    localStorage.setItem("hotel-pos-orders", JSON.stringify(orders));
+  }, [orders]);
+
+  // print receipt
+  const handlePrintReceipt = () => {
+    const subTotal = cart.reduce(
+      (sum, item) => sum + parseFloat(item.price.slice(1)) * item.quantity,
+      0,
+    );
+    const tax = subTotal * 0.05;
+    const total = subTotal + tax;
+    const newOrder = {
+      id: "POS-" + Date.now().toString(),
+      date: new Date().toLocaleDateString("en-GB"),
+      items: cart,
+      total: total,
+      tax: tax,
+    };
+    setOrders((prev) => [...prev, newOrder]);
+    setPrintOrder(newOrder);
+    setTimeout(() => {
+      window.print();
+      setCart([]);
+      setPrintOrder(null);
+    });
+  };
+
   return (
     <div className="flex h-screen bg-slate-50 overflow-hidden">
       {/* main content */}
@@ -59,7 +101,10 @@ const App = () => {
             </div>
             {/* History + Search */}
             <div className="flex items-center justify-between space-x-4">
-              <button className="flex items-center gap-2 px-4 py-2 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transaction-colors font-bold text-sm cursor-pointer">
+              <button
+                onClick={() => setShowHistory((prev) => !prev)}
+                className="flex items-center gap-2 px-4 py-2 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transaction-colors font-bold text-sm cursor-pointer"
+              >
                 <Clock className="w-4.5 h-4.5" /> History
               </button>
               <div className="relative">
@@ -100,8 +145,23 @@ const App = () => {
       </main>
       {/* card sidebar */}
       <aside className="w-100">
-        <CardSidebar cart={cart} clearCart={clearCart} onUpdate={updateCart} />
+        <CardSidebar
+          cart={cart}
+          onClear={onClear}
+          onUpdate={updateCart}
+          onPrintReceipt={handlePrintReceipt}
+        />
       </aside>
+      {/* Print area */}
+      <div id="printable-area" className="hidden">
+        <Receipt
+          orderDetails={printOrder}
+          cartItems={printOrder ? printOrder?.items : cart}
+        />
+      </div>
+      {showHistory && (
+        <OrderHistory orders={orders} onHistoryClose={setShowHistory} />
+      )}
     </div>
   );
 };
