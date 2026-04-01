@@ -70,7 +70,16 @@ const App = () => {
     const total = subTotal + tax;
     const newOrder = {
       id: "POS-" + Date.now().toString(),
-      date: new Date().toLocaleDateString("en-GB"),
+      date: new Date().toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
+      time: new Date().toLocaleString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      }),
       items: cart,
       total: total,
       tax: tax,

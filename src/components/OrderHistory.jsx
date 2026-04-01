@@ -42,7 +42,7 @@ const OrderHistory = ({ orders, onHistoryClose }) => {
                         </span>
                       </div>
                       <p className="text-sm text-slate-500 mt-1">
-                        {order.date}
+                        {order.date} {order?.time}
                       </p>
                     </div>
                     <div>
