@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import CardSidebar from "./components/CardSidebar";
-import { Clock, Pizza, Search } from "lucide-react";
+import { Clock, ReceiptText, Search } from "lucide-react";
 import menuData from "./data/menu.json";
 import Menu from "./components/Menu";
 import OrderHistory from "./components/OrderHistory";
@@ -102,7 +102,7 @@ const App = () => {
           <div className="flex items-center justify-between w-full">
             <div>
               <h1 className="text-2xl font-black tracking-tight flex justc items-center gap-2 text-orange-500 mb-2">
-                <Pizza size={32} /> Food POS
+                <ReceiptText size={30} /> Bill Bite
               </h1>
               <p className="text-slate-400 text-sm font-medium">
                 Table #04 - Cashier: Admin

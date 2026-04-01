@@ -7,8 +7,7 @@ const Receipt = ({ orderDetails = {}, cartItems = [] }) => {
   );
   const tax = subTotal * 0.05;
   const total = subTotal + tax;
-  const orderId =
-    orderDetails?.id || `POS-${Math.floor(Math.random() * 10000)}`;
+  const orderId = orderDetails?.id;
   const date = orderDetails?.date;
   const time = orderDetails?.time;
 
