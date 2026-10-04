@@ -46,11 +46,10 @@ const ModernDropdown = ({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer select-none ${
-          isOpen
+        className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer select-none ${isOpen
             ? "bg-white border-orange-400 ring-2 ring-orange-500/15 shadow-sm text-slate-900"
-            : "bg-slate-100/90 hover:bg-slate-200/80 border-slate-200 text-slate-800"
-        }`}
+            : "bg-slate-100/90 hover:bg-orange-50 hover:text-orange-600 hover:border-orange-300 border-slate-200 text-slate-800"
+          }`}
       >
         <div className="flex items-center gap-2 truncate">
           {LeftIcon && <LeftIcon size={14} className={`${iconColor} shrink-0`} />}
@@ -64,9 +63,8 @@ const ModernDropdown = ({
         <ChevronDown
           size={13}
           strokeWidth={2.5}
-          className={`text-slate-400 transition-transform duration-200 shrink-0 ml-1 ${
-            isOpen ? "rotate-180 text-orange-500" : ""
-          }`}
+          className={`text-slate-400 transition-transform duration-200 shrink-0 ml-1 ${isOpen ? "rotate-180 text-orange-500" : ""
+            }`}
         />
       </button>
 
@@ -83,11 +81,10 @@ const ModernDropdown = ({
                   onChange(opt.value);
                   setIsOpen(false);
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold transition-colors cursor-pointer text-left ${
-                  isSelected
+                className={`w-full flex items-center justify-between px-3 py-2 text-xs font-semibold transition-colors cursor-pointer text-left ${isSelected
                     ? "bg-orange-50 text-orange-700 font-bold"
-                    : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-                }`}
+                    : "text-slate-700 hover:bg-orange-50 hover:text-orange-600"
+                  }`}
               >
                 <div className="flex items-center gap-2 truncate">
                   {opt.hasDot && (

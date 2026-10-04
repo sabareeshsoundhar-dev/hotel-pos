@@ -1,7 +1,22 @@
 @import "tailwindcss";
 
+@theme {
+  --color-orange-50: #faf5ff;
+  --color-orange-100: #f3e8ff;
+  --color-orange-200: #e9d5ff;
+  --color-orange-300: #d8b4fe;
+  --color-orange-400: #c084fc;
+  --color-orange-500: #6b21a8;
+  --color-orange-600: #581c87;
+  --color-orange-700: #3b0764;
+}
+
 body {
   font-family: "Google Sans", sans-serif;
+}
+
+input[type="checkbox"] {
+  accent-color: #6b21a8;
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -118,13 +118,13 @@ const MenuManagerModal = ({
       const updated = menuList.map((item) =>
         item.id === editingItem.id
           ? {
-              ...item,
-              name: formData.name.trim(),
-              price: formattedPrice,
-              category: assignedCategory,
-              image: formData.image.trim() || item.image || defaultImage,
-              isAvailable: formData.isAvailable,
-            }
+            ...item,
+            name: formData.name.trim(),
+            price: formattedPrice,
+            category: assignedCategory,
+            image: formData.image.trim() || item.image || defaultImage,
+            isAvailable: formData.isAvailable,
+          }
           : item,
       );
       onUpdateMenu(updated);
@@ -338,7 +338,7 @@ const MenuManagerModal = ({
             <div className="flex justify-end pt-1">
               <button
                 type="submit"
-                className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition-all"
               >
                 <Check size={14} /> {editingItem ? "Update Dish" : "Save Dish"}
               </button>
@@ -365,11 +365,10 @@ const MenuManagerModal = ({
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCat(cat)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                  selectedCat === cat
-                    ? "bg-slate-900 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
+                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${selectedCat === cat
+                    ? "bg-orange-500 hover:bg-orange-600 text-white shadow-xs"
+                    : "bg-slate-100 text-slate-600 hover:bg-orange-50 hover:text-orange-600"
+                  }`}
               >
                 {cat}
               </button>
@@ -390,11 +389,10 @@ const MenuManagerModal = ({
                 return (
                   <div
                     key={item.id}
-                    className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
-                      isAvailable
-                        ? "bg-white border-slate-200 hover:border-slate-300"
-                        : "bg-slate-50/80 border-slate-200 opacity-75"
-                    }`}
+                    className={`flex items-center justify-between p-3 rounded-xl border transition-all group ${isAvailable
+                        ? "bg-white border-slate-200 hover:border-orange-500 hover:shadow-xs"
+                        : "bg-slate-50/80 border-slate-200 hover:border-orange-400 opacity-75"
+                      }`}
                   >
                     {/* Image & Info */}
                     <div className="flex items-center gap-3 min-w-0 flex-1 pr-2">
@@ -403,9 +401,8 @@ const MenuManagerModal = ({
                           <img
                             src={item.image}
                             alt={item.name}
-                            className={`w-full h-full object-cover ${
-                              !isAvailable ? "grayscale" : ""
-                            }`}
+                            className={`w-full h-full object-cover ${!isAvailable ? "grayscale" : ""
+                              }`}
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-slate-300">
@@ -423,15 +420,14 @@ const MenuManagerModal = ({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-slate-800 text-xs truncate">
+                          <h4 className="font-bold text-slate-800 group-hover:text-orange-600 transition-colors text-xs truncate">
                             {item.name}
                           </h4>
                           <span
-                            className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold shrink-0 ${
-                              isAvailable
+                            className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold shrink-0 ${isAvailable
                                 ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                 : "bg-rose-50 text-rose-600 border border-rose-200"
-                            }`}
+                              }`}
                           >
                             {isAvailable ? "In Stock" : "Sold Out"}
                           </span>
@@ -451,11 +447,10 @@ const MenuManagerModal = ({
                       <button
                         type="button"
                         onClick={() => handleToggleStock(item.id)}
-                        className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer flex items-center gap-1 ${
-                          isAvailable
+                        className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer flex items-center gap-1 ${isAvailable
                             ? "bg-rose-50 text-rose-600 hover:bg-rose-100"
                             : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                        }`}
+                          }`}
                         title={
                           isAvailable
                             ? "Mark as Out of Stock"
@@ -503,7 +498,7 @@ const MenuManagerModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition-colors cursor-pointer"
+            className="px-5 py-2 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold rounded-xl text-xs transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
           >
             Done
           </button>

@@ -18,3 +18,11 @@ Bill Plus provides cashiers and restaurant staff with a high-velocity, touch-fri
 - **Order History & Reprints**: Records all finalized bills with searchable history and one-click reprint capabilities.
 - **Encrypted Local Storage Persistence**: All menu catalogs, active table/chair carts, tax configurations, and transaction records are automatically obfuscated and encrypted before saving into browser Local Storage, ensuring complete data privacy with zero plain JSON structure exposed in DevTools.
 - **Non-Blocking UI with Toasts**: Replaces jarring browser `alert()` dialogs with sleek, non-intrusive toast notifications that slide in and fade away automatically, keeping the cashier focused on billing.
+
+---
+
+## 👨‍💻 Developer & Credits
+
+- **Architect & Engineer**: Sabareesh
+- **Portfolio**: [https://sabareeshdev.vercel.app](https://sabareeshdev.vercel.app)
+- **LinkedIn**: [https://www.linkedin.com/in/sabareeshsoundharg/](https://www.linkedin.com/in/sabareeshsoundharg/)

@@ -490,7 +490,7 @@ const App = () => {
               <button
                 type="button"
                 onClick={() => setShowMenuManager(true)}
-                className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200 hover:border-orange-400 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
                 title="Manage Menu & Stock"
               >
                 <MenuIcon size={14} className="text-orange-500" />
@@ -518,7 +518,7 @@ const App = () => {
               <Clock className="w-4 h-4 text-slate-500" />
               <span>History</span>
               {orders.length > 0 && (
-                <span className="bg-orange-500 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+                <span className="inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 text-[10px] font-medium text-white bg-orange-500 rounded-full leading-none">
                   {orders.length}
                 </span>
               )}
@@ -540,8 +540,13 @@ const App = () => {
         {/* Chair Selector Bar for Dine-In Tables (Point 2) */}
         {currentTable.type === "dine-in" && (
           <div className="bg-slate-100/90 border-b border-slate-200 px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0 flex items-center gap-1">
-              <Armchair size={13} className="text-orange-500" /> Chairs ({currentTable.chairs}):
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0 flex items-center gap-1.5">
+              <Armchair size={13} className="text-orange-500" />
+              <span>Chairs</span>
+              <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-orange-500 rounded-full leading-none shadow-xs">
+                {currentTable.chairs}
+              </span>
+              <span className="text-slate-400">:</span>
             </span>
 
             {/* Whole Table Button - Hidden if any chair has active items (Real world scenario) */}
@@ -553,11 +558,10 @@ const App = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedChair("All")}
-                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1 ${
-                      selectedChair === "All"
-                        ? "bg-orange-500 text-white shadow-xs"
-                        : "bg-white text-slate-700 border border-slate-200 hover:bg-orange-50/50"
-                    }`}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1 ${selectedChair === "All"
+                      ? "bg-orange-500 text-white shadow-xs"
+                      : "bg-white text-slate-700 border border-slate-200 hover:bg-orange-50 hover:text-orange-600 hover:border-orange-300"
+                      }`}
                   >
                     Whole Table (All Chairs)
                     {hasItems && (
@@ -582,20 +586,18 @@ const App = () => {
                     key={chairNum}
                     type="button"
                     onClick={() => setSelectedChair(chairNum)}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-                      selectedChair === chairNum
-                        ? "bg-orange-500 text-white shadow-xs"
-                        : "bg-white text-slate-700 border border-slate-200 hover:bg-orange-50/50"
-                    }`}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${selectedChair === chairNum
+                      ? "bg-orange-500 text-white shadow-xs"
+                      : "bg-white text-slate-700 border border-slate-200 hover:bg-orange-50 hover:text-orange-600 hover:border-orange-300"
+                      }`}
                   >
                     Chair {chairNum}
                     {chairItemsCount > 0 && (
                       <span
-                        className={`text-[10px] px-1.5 rounded-full font-bold ${
-                          selectedChair === chairNum
-                            ? "bg-white text-orange-600"
-                            : "bg-orange-100 text-orange-700"
-                        }`}
+                        className={`text-[10px] px-1.5 rounded-full font-medium ${selectedChair === chairNum
+                          ? "bg-white text-orange-600"
+                          : "bg-orange-100 text-orange-700"
+                          }`}
                       >
                         {chairItemsCount}
                       </span>
@@ -611,11 +613,10 @@ const App = () => {
           <div className="flex space-x-2">
             {categories.map((cat, index) => (
               <button
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                  selectCategory === cat
-                    ? "bg-slate-900 text-white shadow-xs"
-                    : "bg-slate-50 text-slate-600 hover:bg-slate-100"
-                }`}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${selectCategory === cat
+                  ? "bg-orange-500 hover:bg-orange-600 text-white shadow-xs"
+                  : "bg-slate-100 text-slate-700 hover:bg-orange-50 hover:text-orange-600"
+                  }`}
                 key={index}
                 onClick={() => setSelectCategory(cat)}
               >
@@ -761,7 +762,7 @@ const App = () => {
       {/* Manage Tables, Cashiers & Charges Modal */}
       {showConfigModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-200 border border-slate-100 max-h-[90vh] flex flex-col">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in duration-200 border border-slate-100 max-h-[90vh] flex flex-col">
             <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
               <div className="flex items-center gap-2">
                 <Settings2 size={18} className="text-orange-500" />
@@ -778,7 +779,7 @@ const App = () => {
               </button>
             </div>
 
-            <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
+            <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-2">
               {/* Table Management */}
               <div>
                 <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-2">
@@ -794,11 +795,10 @@ const App = () => {
                         setSelectedTableId(tbl.id);
                         setSelectedChair("All");
                       }}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                        selectedTableId === tbl.id
-                          ? "bg-orange-500 text-white shadow-xs"
-                          : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
-                      }`}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${selectedTableId === tbl.id
+                        ? "bg-orange-500 hover:bg-orange-600 text-white shadow-xs"
+                        : "bg-white text-slate-700 border border-slate-200 hover:bg-orange-50 hover:text-orange-600"
+                        }`}
                     >
                       {tbl.name} {tbl.chairs > 0 ? `(${tbl.chairs} chairs)` : ""}
                     </button>
@@ -835,7 +835,7 @@ const App = () => {
               {/* Cashier Management */}
               <div>
                 <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-2">
-                  <User size={14} className="text-blue-500" />
+                  <User size={14} className="text-orange-500" />
                   Manage Cashiers / Staff:
                 </label>
                 <div className="flex flex-wrap gap-1.5 mb-2.5 max-h-24 overflow-y-auto p-1.5 bg-slate-50 rounded-xl border border-slate-200">
@@ -844,11 +844,10 @@ const App = () => {
                       key={c}
                       type="button"
                       onClick={() => setSelectedCashier(c)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                        selectedCashier === c
-                          ? "bg-blue-600 text-white shadow-xs"
-                          : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
-                      }`}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${selectedCashier === c
+                        ? "bg-orange-500 hover:bg-orange-600 text-white shadow-xs"
+                        : "bg-white text-slate-700 border border-slate-200 hover:bg-orange-50 hover:text-orange-600"
+                        }`}
                     >
                       {c}
                     </button>
@@ -861,11 +860,11 @@ const App = () => {
                     value={newCashierInput}
                     onChange={(e) => setNewCashierInput(e.target.value)}
                     placeholder="Cashier Name (e.g. Anand, Counter 3)"
-                    className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-1 focus:ring-orange-500 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+                    className="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <Plus size={14} /> Add
                   </button>
@@ -955,6 +954,63 @@ const App = () => {
                   </div>
                 </div>
               </div>
+
+              {/* Developer & Portfolio Credits (Zero impact on POS main UI) */}
+              <div className="pt-2 border-t border-slate-200">
+                <div className="p-5 bg-gradient-to-r from-orange-500 via-orange-600 to-orange-700 rounded-2xl text-white shadow-orange-500/20 border border-orange-400/40 w-full">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/25">
+                    <div>
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="text-base font-medium text-white tracking-tight flex items-center gap-2">
+                          <ReceiptText size={20} className="text-white" />
+                          Bill Plus – Restaurant POS &amp; Billing System
+                        </span>
+                      </div>
+                      <p className="text-xs text-orange-100 font-medium mt-1">
+                        Enterprise Restaurant POS &amp; Offline Billing Solution
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <a
+                        href="https://sabareeshdev.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-white/95 hover:bg-white text-slate-800 hover:text-orange-600 text-xs font-bold rounded-xl border border-white/60 shadow-xs hover:shadow-md hover:shadow-black/25 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
+                        title="Visit Developer Portfolio"
+                      >
+                        <svg className="w-4 h-4 text-orange-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+                        </svg>
+                        <span>Portfolio</span>
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/sabareeshsoundharg/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-white/95 hover:bg-white text-slate-800 hover:text-orange-600 text-xs font-bold rounded-xl border border-white/60 shadow-xs hover:shadow-md hover:shadow-black/25 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
+                        title="Connect on LinkedIn"
+                      >
+                        <svg className="w-4 h-4 fill-current text-orange-500 shrink-0" viewBox="0 0 24 24">
+                          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z" />
+                        </svg>
+                        <span>LinkedIn</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-white/95 mt-3.5 leading-relaxed font-normal">
+                    Built with an offline architecture utilizing encrypted Local Storage, ensuring zero-latency persistence for table carts, dynamic menus, and transaction histories without requiring an external backend.
+                  </p>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-orange-100 mt-3 pt-3 border-t border-white/20">
+                    <span>
+                      Architected &amp; Engineered by <strong className="text-white font-bold">Sabareesh</strong>
+                    </span>
+                    <span className="text-[11px] text-white/90 font-medium">Offline • Zero Latency Persistence</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="p-3 bg-slate-50 border-t border-slate-100 flex justify-between items-center text-xs">
@@ -964,7 +1020,7 @@ const App = () => {
               <button
                 type="button"
                 onClick={() => setShowConfigModal(false)}
-                className="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-xs transition-all shadow-xs cursor-pointer"
               >
                 Save & Close
               </button>

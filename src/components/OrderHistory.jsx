@@ -49,7 +49,7 @@ const OrderHistory = ({ orders = [], onHistoryClose, onReprintOrder }) => {
       case "UPI":
         return <QrCode size={13} className="text-blue-600" />;
       case "Card":
-        return <CreditCard size={13} className="text-purple-600" />;
+        return <CreditCard size={13} className="text-amber-600" />;
       default:
         return <Banknote size={13} className="text-emerald-600" />;
     }
@@ -201,7 +201,7 @@ const OrderHistory = ({ orders = [], onHistoryClose, onReprintOrder }) => {
                         <button
                           type="button"
                           onClick={() => onReprintOrder(order)}
-                          className="flex items-center gap-1 text-[11px] text-white bg-slate-900 hover:bg-slate-800 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors cursor-pointer font-semibold shadow-xs"
+                          className="flex items-center gap-1.5 text-xs text-white bg-orange-500 hover:bg-orange-600 px-3 py-1.5 rounded-xl transition-all cursor-pointer font-bold shadow-xs"
                           title="Reprint Receipt"
                         >
                           <Printer size={13} /> Reprint

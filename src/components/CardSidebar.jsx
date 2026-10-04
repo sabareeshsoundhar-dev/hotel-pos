@@ -355,7 +355,7 @@ const CardSidebar = ({
                           }
                         }
                       }}
-                      className="w-4 h-4 rounded text-orange-600 focus:ring-orange-500 cursor-pointer"
+                      className="w-4 h-4 rounded text-orange-600 focus:ring-orange-500 cursor-pointer accent-[#6b21a8]"
                     />
                     <span>Add Extra / Parcel Charge</span>
                   </label>
@@ -420,7 +420,7 @@ const CardSidebar = ({
                           setDiscountValue("5");
                         }
                       }}
-                      className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                      className="w-4 h-4 rounded text-orange-600 focus:ring-orange-500 cursor-pointer accent-[#6b21a8]"
                     />
                     <span>Add Discount</span>
                   </label>
@@ -536,8 +536,8 @@ const CardSidebar = ({
               type="button"
               onClick={() => setPaymentMethod("Cash")}
               className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${paymentMethod === "Cash"
-                ? "bg-white text-emerald-700 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-emerald-700 shadow-xs border border-emerald-200/70"
+                : "text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/70 hover:border-emerald-200/60 border border-transparent"
                 }`}
             >
               <Banknote size={14} /> Cash
@@ -546,8 +546,8 @@ const CardSidebar = ({
               type="button"
               onClick={() => setPaymentMethod("UPI")}
               className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${paymentMethod === "UPI"
-                ? "bg-white text-blue-700 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-blue-700 shadow-xs border border-blue-200/70"
+                : "text-slate-600 hover:text-blue-700 hover:bg-blue-100/70 hover:border-blue-200/60 border border-transparent"
                 }`}
             >
               <QrCode size={14} /> UPI
@@ -556,8 +556,8 @@ const CardSidebar = ({
               type="button"
               onClick={() => setPaymentMethod("Card")}
               className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${paymentMethod === "Card"
-                ? "bg-white text-purple-700 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-amber-700 shadow-xs border border-amber-200/70"
+                : "text-slate-600 hover:text-amber-700 hover:bg-amber-100/70 hover:border-amber-200/60 border border-transparent"
                 }`}
             >
               <CreditCard size={14} /> Card
@@ -589,7 +589,7 @@ const CardSidebar = ({
                 <button
                   type="button"
                   onClick={() => setCashReceived(total.toFixed(2))}
-                  className="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-[11px] font-medium text-slate-600 cursor-pointer shrink-0"
+                  className="px-2 py-0.5 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-transparent rounded text-[11px] font-medium text-slate-600 transition-colors cursor-pointer shrink-0"
                 >
                   Exact
                 </button>
@@ -600,7 +600,7 @@ const CardSidebar = ({
                         key={amt}
                         type="button"
                         onClick={() => setCashReceived(amt.toString())}
-                        className="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-[11px] font-medium text-slate-600 cursor-pointer shrink-0"
+                        className="px-2 py-0.5 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-transparent rounded text-[11px] font-medium text-slate-600 transition-colors cursor-pointer shrink-0"
                       >
                         ₹{amt}
                       </button>
@@ -646,13 +646,13 @@ const CardSidebar = ({
 
         {/* Card Info */}
         {paymentMethod === "Card" && (
-          <div className="bg-purple-50/70 border border-purple-100 p-2 rounded-xl flex items-center gap-2 text-xs text-purple-800">
-            <div className="p-1.5 bg-white rounded-lg border border-purple-200 shadow-xs shrink-0">
-              <CreditCard size={16} className="text-purple-600" />
+          <div className="bg-amber-50/70 border border-amber-100 p-2 rounded-xl flex items-center gap-2 text-xs text-amber-800">
+            <div className="p-1.5 bg-white rounded-lg border border-amber-200 shadow-xs shrink-0">
+              <CreditCard size={16} className="text-amber-600" />
             </div>
             <div>
               <p className="font-semibold">Swipe / Contactless Card</p>
-              <p className="text-[10px] text-purple-600">
+              <p className="text-[10px] text-amber-600">
                 POS Terminal payment
               </p>
             </div>

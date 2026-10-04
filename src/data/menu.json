@@ -1,20 +1,128 @@
 [
-  { "id": 1, "name": "Masala Dosa", "price": "₹110.00", "category": "Main Course", "image": "https://vanitascorner.com/wp-content/uploads/2018/01/Mysore-Masala-Dosa-1024x1024.jpg" },
-  { "id": 2, "name": "Ghee Roast Dosa", "price": "₹85.00", "category": "Main Course", "image": "https://i.pinimg.com/736x/8a/45/76/8a4576264d8e727c63fdc9e2a6b4ee4a.jpg" },
-  { "id": 3, "name": "Idli Sambar (3 pcs)", "price": "₹65.00", "category": "Main Course", "image": "https://tse1.mm.bing.net/th/id/OIP.5RT8-vGQKaTbTeDoiuWTIwHaFt?pid=Api&P=0&h=180" },
-  { "id": 4, "name": "Medu Vada (3 pcs)", "price": "₹55.00", "category": "Starter", "image": "https://tse4.mm.bing.net/th/id/OIP.U-byr6AmPCFWq9q6Ay10VwHaE7?pid=Api&P=0&h=180" },
-  { "id": 5, "name": "Chicken 65", "price": "₹160.00", "category": "Starter", "image": "https://tse3.mm.bing.net/th/id/OIP.SSasJQvdFRGpcZ9yDL7dOQAAAA?pid=Api&P=0&h=180" },
-  { "id": 6, "name": "Paniyaram (6 pcs)", "price": "₹60.00", "category": "Starter", "image": "https://www.todaystraveller.net/wp-content/uploads/2021/01/kuzhi-paniyaram-1024x1024.jpg" },
-  { "id": 7, "name": "Hyderabadi Chicken Biryani", "price": "₹220.00", "category": "Main Course", "image": "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg" },
-  { "id": 8, "name": "Appam with Veg Stew", "price": "₹145.00", "category": "Main Course", "image": "https://i.pinimg.com/736x/95/c8/8b/95c88b6d5b10e5cb79768e0f8d9ad69d.jpg" },
-  { "id": 9, "name": "Malabar Parotta (2 pcs) with Curry", "price": "₹65.00", "category": "Main Course", "image": "https://c.ndtvimg.com/2021-05/tj7sdqj8_parotta_625x300_14_May_21.jpg?im=FaceCrop" },
-  { "id": 10, "name": "Onion Uttapam", "price": "₹75.00", "category": "Main Course", "image": "https://thumbs.dreamstime.com/b/famous-south-indian-food-uttapam-ooththappam-dosa-like-dish-made-batter-served-coconut-chutney-sambar-223997534.jpg" },
-  { "id": 16, "name": "Andhra Chilli Chicken", "price": "₹28.00", "category": "Starter", "image": "https://theyummydelights.com/wp-content/uploads/2022/07/chilli-chicken-dry.jpg" },
-  { "id": 19, "name": "Mysore Pak (100g)", "price": "₹48.00", "category": "Dessert", "image": "https://www.clubmahindra.com/blog/images/Mysore-Pak-resize.jpg" },
-  { "id": 20, "name": "Laddu (100g)", "price": "₹25.00", "category": "Dessert", "image": "https://cdn.tasteatlas.com/Images/Dishes/6610f979d023438f94688e9e9ae951bb.jpg" },
-  { "id": 21, "name": "Kesari (100g)", "price": "₹28.00", "category": "Dessert", "image": "https://www.tastingtable.com/img/gallery/kesari-is-the-indian-dessert-that-shines-bright-from-saffron-upgrade/l-intro-1701376057.jpg" },
-  { "id": 22, "name": "Filter Coffee", "price": "₹22.50", "category": "Drink", "image": "https://static.vecteezy.com/system/resources/previews/016/584/721/large_2x/south-indian-filter-coffee-served-in-a-traditional-brass-or-stainless-steel-cup-free-photo.jpg" },
-  { "id": 23, "name": "Masala Tea", "price": "₹23.50", "category": "Drink", "image": "https://www.chaidistrict.com/wp-content/uploads/2024/08/Fourseason-MASALA-TEA.jpg" },
-  { "id": 24, "name": "Buttermilk (Neer Moru)", "price": "₹35.50", "category": "Drink", "image": "https://www.sharmispassions.com/wp-content/uploads/2012/04/NeerMor1.jpg" },
-  { "id": 25, "name": "Nannari Sarbath", "price": "₹25.50", "category": "Drink", "image": "https://2.bp.blogspot.com/-Die-BlEy1BQ/VxIjoOedHxI/AAAAAAAEptw/sS5BjxDqtsoUYgVgU6PQvJApk_bTtrQFwCLcB/s1600/1.JPG" }
+  {
+    "id": 1,
+    "name": "Masala Dosa",
+    "price": "₹110.00",
+    "category": "Main Course",
+    "image": "https://vanitascorner.com/wp-content/uploads/2018/01/Mysore-Masala-Dosa-1024x1024.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Ghee Roast Dosa",
+    "price": "₹85.00",
+    "category": "Main Course",
+    "image": "https://i.pinimg.com/736x/8a/45/76/8a4576264d8e727c63fdc9e2a6b4ee4a.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Idli Sambar (3 pcs)",
+    "price": "₹65.00",
+    "category": "Main Course",
+    "image": "https://tse1.mm.bing.net/th/id/OIP.5RT8-vGQKaTbTeDoiuWTIwHaFt?pid=Api&P=0&h=180"
+  },
+  {
+    "id": 4,
+    "name": "Medu Vada (3 pcs)",
+    "price": "₹55.00",
+    "category": "Starter",
+    "image": "https://tse4.mm.bing.net/th/id/OIP.U-byr6AmPCFWq9q6Ay10VwHaE7?pid=Api&P=0&h=180"
+  },
+  {
+    "id": 5,
+    "name": "Chicken 65",
+    "price": "₹160.00",
+    "category": "Starter",
+    "image": "https://tse3.mm.bing.net/th/id/OIP.SSasJQvdFRGpcZ9yDL7dOQAAAA?pid=Api&P=0&h=180"
+  },
+  {
+    "id": 6,
+    "name": "Malabar Parotta (2 pcs) with Curry",
+    "price": "₹65.00",
+    "category": "Main Course",
+    "image": "https://c.ndtvimg.com/2021-05/tj7sdqj8_parotta_625x300_14_May_21.jpg?im=FaceCrop"
+  },
+  {
+    "id": 7,
+    "name": "Hyderabadi Chicken Biryani",
+    "price": "₹220.00",
+    "category": "Main Course",
+    "image": "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Appam with Veg Stew",
+    "price": "₹145.00",
+    "category": "Main Course",
+    "image": "https://i.pinimg.com/736x/95/c8/8b/95c88b6d5b10e5cb79768e0f8d9ad69d.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Onion Uttapam",
+    "price": "₹75.00",
+    "category": "Main Course",
+    "image": "https://thumbs.dreamstime.com/b/famous-south-indian-food-uttapam-ooththappam-dosa-like-dish-made-batter-served-coconut-chutney-sambar-223997534.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Andhra Chilli Chicken",
+    "price": "₹28.00",
+    "category": "Starter",
+    "image": "https://theyummydelights.com/wp-content/uploads/2022/07/chilli-chicken-dry.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Mysore Pak (100g)",
+    "price": "₹48.00",
+    "category": "Dessert",
+    "image": "https://www.clubmahindra.com/blog/images/Mysore-Pak-resize.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Laddu (100g)",
+    "price": "₹25.00",
+    "category": "Dessert",
+    "image": "https://cdn.tasteatlas.com/Images/Dishes/6610f979d023438f94688e9e9ae951bb.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Kesari (100g)",
+    "price": "₹28.00",
+    "category": "Dessert",
+    "image": "https://www.tastingtable.com/img/gallery/kesari-is-the-indian-dessert-that-shines-bright-from-saffron-upgrade/l-intro-1701376057.jpg"
+  },
+  {
+    "id": 14,
+    "name": "Paniyaram (6 pcs)",
+    "price": "₹60.00",
+    "category": "Starter",
+    "image": "https://www.todaystraveller.net/wp-content/uploads/2021/01/kuzhi-paniyaram-1024x1024.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Filter Coffee",
+    "price": "₹22.50",
+    "category": "Drink",
+    "image": "https://static.vecteezy.com/system/resources/previews/016/584/721/large_2x/south-indian-filter-coffee-served-in-a-traditional-brass-or-stainless-steel-cup-free-photo.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Masala Tea",
+    "price": "₹23.50",
+    "category": "Drink",
+    "image": "https://www.chaidistrict.com/wp-content/uploads/2024/08/Fourseason-MASALA-TEA.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Buttermilk (Neer Moru)",
+    "price": "₹35.50",
+    "category": "Drink",
+    "image": "https://www.sharmispassions.com/wp-content/uploads/2012/04/NeerMor1.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Nannari Sarbath",
+    "price": "₹25.50",
+    "category": "Drink",
+    "image": "https://2.bp.blogspot.com/-Die-BlEy1BQ/VxIjoOedHxI/AAAAAAAEptw/sS5BjxDqtsoUYgVgU6PQvJApk_bTtrQFwCLcB/s1600/1.JPG"
+  }
 ]
