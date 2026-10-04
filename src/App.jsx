@@ -19,6 +19,7 @@ import OrderHistory from "./components/OrderHistory";
 import Receipt from "./components/Receipt";
 import MenuManagerModal from "./components/MenuManagerModal";
 import Toast from "./components/Toast";
+import ModernDropdown from "./components/ModernDropdown";
 import { formatCurrency, parsePrice } from "./utils/formatters";
 
 const DEFAULT_TABLES = [
@@ -473,52 +474,45 @@ const App = () => {
             </h1>
 
             {/* Table Dropdown */}
-            <div className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1.5 rounded-xl border border-slate-200 transition-colors">
-              <UtensilsCrossed size={14} className="text-orange-500 shrink-0" />
-              <select
-                value={selectedTableId}
-                onChange={(e) => handleSelectTable(e.target.value)}
-                className="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"
-              >
-                {tables.map((tbl) => {
-                  const hasItems = Object.keys(tableCarts).some(
-                    (k) =>
-                      k.startsWith(tbl.id) &&
-                      tableCarts[k] &&
-                      tableCarts[k].length > 0,
-                  );
-                  return (
-                    <option key={tbl.id} value={tbl.id}>
-                      {tbl.name} {hasItems ? "● (Active)" : ""}
-                    </option>
-                  );
-                })}
-                <option value="__add_new__">+ Custom Table...</option>
-              </select>
-            </div>
+            <ModernDropdown
+              value={selectedTableId}
+              onChange={handleSelectTable}
+              icon={UtensilsCrossed}
+              iconColor="text-orange-500"
+              options={tables.map((tbl) => {
+                const hasItems = Object.keys(tableCarts).some(
+                  (k) =>
+                    k.startsWith(tbl.id) &&
+                    tableCarts[k] &&
+                    tableCarts[k].length > 0,
+                );
+                return {
+                  value: tbl.id,
+                  label: tbl.name,
+                  hasDot: hasItems,
+                };
+              })}
+              customAction={{
+                label: "Custom Table...",
+                onSelect: () => setShowConfigModal(true),
+              }}
+            />
 
             {/* Cashier Dropdown */}
-            <div className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1.5 rounded-xl border border-slate-200 transition-colors">
-              <User size={14} className="text-blue-500 shrink-0" />
-              <select
-                value={selectedCashier}
-                onChange={(e) => {
-                  if (e.target.value === "__add_new__") {
-                    setShowConfigModal(true);
-                  } else {
-                    setSelectedCashier(e.target.value);
-                  }
-                }}
-                className="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"
-              >
-                {cashiers.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-                <option value="__add_new__">+ Custom Cashier...</option>
-              </select>
-            </div>
+            <ModernDropdown
+              value={selectedCashier}
+              onChange={setSelectedCashier}
+              icon={User}
+              iconColor="text-slate-600"
+              options={cashiers.map((c) => ({
+                value: c,
+                label: c,
+              }))}
+              customAction={{
+                label: "Custom Cashier...",
+                onSelect: () => setShowConfigModal(true),
+              }}
+            />
 
             {/* Settings & Menu Buttons */}
             <div className="flex items-center gap-1">
@@ -576,7 +570,7 @@ const App = () => {
         {currentTable.type === "dine-in" && (
           <div className="bg-slate-100/90 border-b border-slate-200 px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0 flex items-center gap-1">
-              <Armchair size={13} className="text-blue-600" /> Chairs ({currentTable.chairs}):
+              <Armchair size={13} className="text-orange-500" /> Chairs ({currentTable.chairs}):
             </span>
 
             {/* Whole Table Button - Hidden if any chair has active items (Real world scenario) */}
@@ -590,13 +584,13 @@ const App = () => {
                     onClick={() => setSelectedChair("All")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1 ${
                       selectedChair === "All"
-                        ? "bg-slate-900 text-white shadow-xs"
-                        : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
+                        ? "bg-orange-500 text-white shadow-xs"
+                        : "bg-white text-slate-700 border border-slate-200 hover:bg-orange-50/50"
                     }`}
                   >
                     Whole Table (All Chairs)
                     {hasItems && (
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 ml-0.5" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 ml-0.5" />
                     )}
                   </button>
                 );
@@ -619,8 +613,8 @@ const App = () => {
                     onClick={() => setSelectedChair(chairNum)}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                       selectedChair === chairNum
-                        ? "bg-blue-600 text-white shadow-xs"
-                        : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
+                        ? "bg-orange-500 text-white shadow-xs"
+                        : "bg-white text-slate-700 border border-slate-200 hover:bg-orange-50/50"
                     }`}
                   >
                     Chair {chairNum}
@@ -628,8 +622,8 @@ const App = () => {
                       <span
                         className={`text-[10px] px-1.5 rounded-full font-bold ${
                           selectedChair === chairNum
-                            ? "bg-white text-blue-700"
-                            : "bg-blue-100 text-blue-700"
+                            ? "bg-white text-orange-600"
+                            : "bg-orange-100 text-orange-700"
                         }`}
                       >
                         {chairItemsCount}

@@ -156,7 +156,7 @@ const OrderHistory = ({ orders = [], onHistoryClose, onReprintOrder }) => {
                             {order.table || "Table #04"}
                           </span>
                           {chairLabel && (
-                            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-full font-semibold flex items-center gap-1">
+                            <span className="text-[10px] sm:text-[11px] px-2 py-0.5 bg-orange-50 text-orange-700 border border-orange-200 rounded-full font-semibold flex items-center gap-1">
                               <Armchair size={11} />
                               {chairLabel}
                             </span>

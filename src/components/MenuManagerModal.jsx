@@ -10,6 +10,7 @@ import {
   Utensils,
   X,
 } from "lucide-react";
+import ModernDropdown from "./ModernDropdown";
 
 const MenuManagerModal = ({
   menuList = [],
@@ -281,30 +282,24 @@ const MenuManagerModal = ({
                 </div>
 
                 {!isCustomCategory ? (
-                  <select
+                  <ModernDropdown
+                    className="w-full"
                     value={formData.category}
-                    onChange={(e) => {
-                      if (e.target.value === "__add_new_category__") {
+                    onChange={(val) => {
+                      setFormData((prev) => ({ ...prev, category: val }));
+                    }}
+                    options={allCategories.map((cat) => ({
+                      value: cat,
+                      label: cat,
+                    }))}
+                    customAction={{
+                      label: "Add New Category...",
+                      onSelect: () => {
                         setIsCustomCategory(true);
                         setFormData((prev) => ({ ...prev, category: "" }));
-                      } else {
-                        setFormData((prev) => ({
-                          ...prev,
-                          category: e.target.value,
-                        }));
-                      }
+                      },
                     }}
-                    className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:ring-1 focus:ring-orange-500 focus:outline-none cursor-pointer"
-                  >
-                    {allCategories.map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
-                      </option>
-                    ))}
-                    <option value="__add_new_category__">
-                      + Add New Category...
-                    </option>
-                  </select>
+                  />
                 ) : (
                   <div className="relative">
                     <input

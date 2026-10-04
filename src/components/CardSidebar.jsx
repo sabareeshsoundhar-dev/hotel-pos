@@ -167,7 +167,7 @@ const CardSidebar = ({
               {table}
             </span>
             {chair && chair !== "All" && (
-              <span className="text-[11px] font-bold text-blue-600 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+              <span className="text-[11px] font-bold text-orange-600 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-md flex items-center gap-1">
                 <Armchair size={11} />
                 Chair {chair}
               </span>
