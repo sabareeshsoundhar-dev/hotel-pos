@@ -21,6 +21,7 @@ import MenuManagerModal from "./components/MenuManagerModal";
 import Toast from "./components/Toast";
 import ModernDropdown from "./components/ModernDropdown";
 import { formatCurrency, parsePrice } from "./utils/formatters";
+import secureStorage from "./utils/secureStorage";
 
 const DEFAULT_TABLES = [
   { id: "t1", name: "Table #01", chairs: 4, type: "dine-in" },
@@ -43,79 +44,57 @@ const DEFAULT_CASHIERS = [
 ];
 
 const App = () => {
-  // 1. Menu Management in LocalStorage (Point 4)
+  // 1. Menu Management in Secure Storage
   const [menuList, setMenuList] = useState(() => {
-    try {
-      const saved = localStorage.getItem("hotel-pos-menu");
-      if (saved) return JSON.parse(saved);
-    } catch {}
+    const saved = secureStorage.getItem("hotel-pos-menu");
+    if (saved && Array.isArray(saved) && saved.length > 0) return saved;
     const initial = menuData.map((item) => ({ ...item, isAvailable: true }));
-    try {
-      localStorage.setItem("hotel-pos-menu", JSON.stringify(initial));
-    } catch {}
+    secureStorage.setItem("hotel-pos-menu", initial);
     return initial;
   });
 
   // 2. Table & Chair Multi-cart State (Point 2)
   const [tables, setTables] = useState(() => {
-    try {
-      const saved = localStorage.getItem("hotel-pos-tables-list-v2");
-      return saved ? JSON.parse(saved) : DEFAULT_TABLES;
-    } catch {
-      return DEFAULT_TABLES;
-    }
+    return secureStorage.getItem("hotel-pos-tables-list-v2", DEFAULT_TABLES);
   });
 
   const [selectedTableId, setSelectedTableId] = useState(() => {
-    return localStorage.getItem("hotel-pos-selected-table-id") || "t4";
+    return secureStorage.getItem("hotel-pos-selected-table-id", "t4");
   });
 
   const [selectedChair, setSelectedChair] = useState(() => {
-    return localStorage.getItem("hotel-pos-selected-chair") || "All";
+    return secureStorage.getItem("hotel-pos-selected-chair", "All");
   });
 
   // Table-wise and chair-wise active carts dictionary: { [cartKey]: items[] }
   const [tableCarts, setTableCarts] = useState(() => {
-    try {
-      const saved = localStorage.getItem("hotel-pos-multi-carts");
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
+    return secureStorage.getItem("hotel-pos-multi-carts", {});
   });
 
   // 3. Cashier & Charges Settings
   const [cashiers, setCashiers] = useState(() => {
-    try {
-      const saved = localStorage.getItem("hotel-pos-cashiers-list");
-      return saved ? JSON.parse(saved) : DEFAULT_CASHIERS;
-    } catch {
-      return DEFAULT_CASHIERS;
-    }
+    return secureStorage.getItem("hotel-pos-cashiers-list", DEFAULT_CASHIERS);
   });
 
   const [selectedCashier, setSelectedCashier] = useState(() => {
-    return localStorage.getItem("hotel-pos-cashier") || "Admin";
+    return secureStorage.getItem("hotel-pos-cashier", "Admin");
   });
 
   const [chargesSettings, setChargesSettings] = useState(() => {
-    try {
-      const saved = localStorage.getItem("hotel-pos-charges-settings");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return {
-          gstPercent: parsed.gstPercent !== undefined ? parsed.gstPercent : 5,
-          takeawayChargePercent:
-            parsed.takeawayChargePercent !== undefined
-              ? parsed.takeawayChargePercent
-              : 5,
-          deliveryChargePercent:
-            parsed.deliveryChargePercent !== undefined
-              ? parsed.deliveryChargePercent
-              : 10,
-        };
-      }
-    } catch {}
+    const saved = secureStorage.getItem("hotel-pos-charges-settings");
+    if (saved && typeof saved === "object") {
+      return {
+        gstPercent: saved.gstPercent !== undefined ? saved.gstPercent : 5,
+        takeawayChargePercent:
+          saved.takeawayChargePercent !== undefined
+            ? saved.takeawayChargePercent
+            : 5,
+        deliveryChargePercent:
+          saved.deliveryChargePercent !== undefined
+            ? saved.deliveryChargePercent
+            : 10,
+      };
+    }
     return {
       gstPercent: 5,
       takeawayChargePercent: 5,
@@ -134,12 +113,7 @@ const App = () => {
 
   // Past completed orders
   const [orders, setOrders] = useState(() => {
-    try {
-      const savedOrders = localStorage.getItem("hotel-pos-orders");
-      return savedOrders ? JSON.parse(savedOrders) : [];
-    } catch {
-      return [];
-    }
+    return secureStorage.getItem("hotel-pos-orders", []);
   });
 
   // Modal custom inputs
@@ -151,44 +125,41 @@ const App = () => {
   const [toast, setToast] = useState({ message: "", type: "info" });
   const showToast = (message, type = "info") => setToast({ message, type });
 
-  // Persist selections
+  // Persist encrypted selections
   useEffect(() => {
-    localStorage.setItem("hotel-pos-menu", JSON.stringify(menuList));
+    secureStorage.setItem("hotel-pos-menu", menuList);
   }, [menuList]);
 
   useEffect(() => {
-    localStorage.setItem("hotel-pos-tables-list-v2", JSON.stringify(tables));
+    secureStorage.setItem("hotel-pos-tables-list-v2", tables);
   }, [tables]);
 
   useEffect(() => {
-    localStorage.setItem("hotel-pos-selected-table-id", selectedTableId);
+    secureStorage.setItem("hotel-pos-selected-table-id", selectedTableId);
   }, [selectedTableId]);
 
   useEffect(() => {
-    localStorage.setItem("hotel-pos-selected-chair", selectedChair);
+    secureStorage.setItem("hotel-pos-selected-chair", selectedChair);
   }, [selectedChair]);
 
   useEffect(() => {
-    localStorage.setItem("hotel-pos-multi-carts", JSON.stringify(tableCarts));
+    secureStorage.setItem("hotel-pos-multi-carts", tableCarts);
   }, [tableCarts]);
 
   useEffect(() => {
-    localStorage.setItem("hotel-pos-cashier", selectedCashier);
+    secureStorage.setItem("hotel-pos-cashier", selectedCashier);
   }, [selectedCashier]);
 
   useEffect(() => {
-    localStorage.setItem("hotel-pos-cashiers-list", JSON.stringify(cashiers));
+    secureStorage.setItem("hotel-pos-cashiers-list", cashiers);
   }, [cashiers]);
 
   useEffect(() => {
-    localStorage.setItem(
-      "hotel-pos-charges-settings",
-      JSON.stringify(chargesSettings),
-    );
+    secureStorage.setItem("hotel-pos-charges-settings", chargesSettings);
   }, [chargesSettings]);
 
   useEffect(() => {
-    localStorage.setItem("hotel-pos-orders", JSON.stringify(orders));
+    secureStorage.setItem("hotel-pos-orders", orders);
   }, [orders]);
 
   // Active table info

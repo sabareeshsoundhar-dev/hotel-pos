@@ -16,5 +16,5 @@ Bill Plus provides cashiers and restaurant staff with a high-velocity, touch-fri
 - **Dynamic GST / Tax Calculation**: Custom tax rates can be adjusted directly from settings and reflect across all bills and receipts.
 - **Thermal Receipt Printing**: Generates clean, standard 80mm/58mm thermal receipts with restaurant header, GSTIN, table/chair details, and complete item breakdowns.
 - **Order History & Reprints**: Records all finalized bills with searchable history and one-click reprint capabilities.
-- **Local Storage Persistence**: All menu updates, sold-out stock statuses, active table/chair carts, tax settings, and completed orders are automatically saved in browser `localStorage`.
+- **Encrypted Local Storage Persistence**: All menu catalogs, active table/chair carts, tax configurations, and transaction records are automatically obfuscated and encrypted before saving into browser Local Storage, ensuring complete data privacy with zero plain JSON structure exposed in DevTools.
 - **Non-Blocking UI with Toasts**: Replaces jarring browser `alert()` dialogs with sleek, non-intrusive toast notifications that slide in and fade away automatically, keeping the cashier focused on billing.
