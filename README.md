@@ -1,12 +1,12 @@
-# Bill Bite - Restaurant POS & Billing System
+# Bill Plus - Restaurant POS & Billing System
 
-**Bill Bite** is a modern, fast, and intuitive Point of Sale (POS) and billing application built for hotels, restaurants, cafes, and food courts. It streamlines front-of-house operations from table management and chair-level order splitting to instant thermal receipt generation.
+**Bill Plus** is a modern, fast, and intuitive Point of Sale (POS) and billing application built for hotels, restaurants, cafes, and food courts. It streamlines front-of-house operations from table management and chair-level order splitting to instant thermal receipt generation.
 
 ---
 
 ## 🍽️ About the System
 
-Bill Bite provides cashiers and restaurant staff with a high-velocity, touch-friendly interface to manage orders across different dining setups:
+Bill Plus provides cashiers and restaurant staff with a high-velocity, touch-friendly interface to manage orders across different dining setups:
 
 - **Table & Chair-Level Ordering**: Supports dine-in tables with seat-by-seat billing (Chair 1, Chair 2, etc.) or whole-table billing, as well as takeaway/parcel and delivery counters.
 - **Smart Order Isolation**: If individual chairs have active items, the whole table view is safely protected to avoid billing collisions. If a whole table is being billed, chair buttons are hidden until settled.

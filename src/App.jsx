@@ -470,7 +470,7 @@ const App = () => {
           {/* Logo & Table/Cashier Selector */}
           <div className="flex items-center justify-between md:justify-start gap-3 sm:gap-5 flex-wrap">
             <h1 className="text-xl sm:text-2xl font-black tracking-tight flex items-center gap-2 text-orange-500 shrink-0">
-              <ReceiptText size={26} /> Bill Bite
+              <ReceiptText size={26} /> Bill Plus
             </h1>
 
             {/* Table Dropdown */}
